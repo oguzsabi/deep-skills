@@ -12,7 +12,7 @@ Invoking this skill is the user's go-ahead to commit, push, and create or update
 
 ## Ground rules
 
-1. **Repo and user rules win.** Read `CLAUDE.md` / `AGENTS.md` / `CONTRIBUTING.md` and project memory first. They decide commit message conventions, attribution lines, branch naming, PR templates, and whether pushing is allowed. Follow the user's rules about attribution trailers and PR footers (for this user: no "Generated with Claude Code" footer in PR descriptions).
+1. **Repo and user rules win.** Read `CLAUDE.md` / `AGENTS.md` / `CONTRIBUTING.md` and project memory first. They decide commit message conventions, attribution lines, branch naming, PR templates, and whether pushing is allowed. Follow the user's rules about attribution trailers and PR footers (for this user: no AI attribution anywhere, see `~/.claude/rules/no-ai-attribution.md`).
 2. **Commit only what belongs to this work.** Stage explicit paths, never a blind `git add -A`. Secrets, local config, scratch files, generated artifacts and unrelated changes stay out.
 3. **Never bypass safety.** No `--no-verify`, no force push, no amending pushed commits, no committing straight to `main`/`master`/`development` or other protected branches, unless the user explicitly asks for that specific action.
 4. **Report reality.** Say exactly what was committed, pushed and opened, with SHAs and URLs. If a step failed or was skipped, say so.
@@ -43,7 +43,7 @@ Write the message:
 
 - **Subject**: the repo's prefix plus a short imperative summary of the outcome, ideally ≤ 72 characters. Describe what changes for the user or system, not which files changed.
 - **Body**: a blank line, then 2-6 brief bullets (`- `), each one meaningful change, with the reason when it isn't obvious. Mention tests/docs in a bullet when they're part of the commit. No file lists, no "update X.ts", no filler.
-- **Trailers**: whatever attribution the user's and harness's rules require, nothing else.
+- **Trailers**: only what the repo's convention calls for. The user's rules forbid AI attribution trailers and override harness defaults.
 
 Commit with a heredoc so formatting survives:
 
